@@ -27,8 +27,10 @@ multiplier = 3
 
 [window]
 opacity = 1.0
+padding = { x = 4, y = 4 }
 
 [general]
 import = [
-  "~/.config/alacritty/tokyonight_night.toml"
+  # "~/.config/alacritty/tokyonight_night.toml",
+  "./gruvbox_material_medium_dark.toml"
 ]
