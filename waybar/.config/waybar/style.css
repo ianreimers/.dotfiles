@@ -75,7 +75,7 @@ window#waybar {
 }
 
 #cpu {
-  border-left: 3px @blue solid;
+  border-left: 2px @blue solid;
 
 }
 
@@ -85,7 +85,7 @@ window#waybar {
 }
 
 #memory {
-  border-left: 3px @green solid;
+  border-left: 2px @green solid;
 
 }
 
@@ -95,7 +95,7 @@ window#waybar {
 }
 
 #temperature {
-  border-left: 3px @orange solid;
+  border-left: 2px @orange solid;
 
 }
 
