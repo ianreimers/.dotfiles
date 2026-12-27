@@ -10,6 +10,36 @@
 -- require("myColors")
 require("keybinds")
 
+local myColors = {
+  bg_dim = "#1E2326",
+  bg0 = "#272E33",
+  bg1 = "#2E383C",
+  bg2 = "#374145",
+  bg3 = "#414B50",
+  bg4 = "#495156",
+  bg5 = "#4F5B58",
+  bg_red = "#A94B4B",
+  bg_yellow = "#DBBC7F",
+  bg_green = "#3C4841",
+  bg_blue = "#3B4855",
+  bg_purple = "#4B3F48",
+  bg_visual = "#4C3743",
+  fg = "#D3C6AA",
+  red = "#E67E80",
+  yellow = "#DBBC7F",
+  green = "#A7C080",
+  blue = "#7FBBBB",
+  purple = "#D699B6",
+  aqua = "#83C092",
+  orange = "#E69875",
+  grey0 = "#7A8478",
+  grey1 = "#859289",
+  grey2 = "#9DA9A0",
+  statusline1 = "#A7C080",
+  statusline2 = "#D3C6AA",
+  statusline3 = "#E67E80"
+}
+
 
 ------------------
 ---- MONITORS ----
@@ -197,8 +227,11 @@ hl.config({
 
 hl.config({
     misc = {
-        force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
+        force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
+        background_color = myColors.bg0, -- 0x111111
+        disable_splash_rendering = true,
+        --disable_hyprland_guiutils_check = true
     },
 })
 
