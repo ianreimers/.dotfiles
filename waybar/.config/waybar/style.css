@@ -1,328 +1,121 @@
+/* Everforest Dark Hard */
+@define-color bg_dim rgb(30, 35, 38);
+@define-color bg0 rgb(39, 46, 51);
+@define-color bg1 rgb(46, 56, 60);
+@define-color bg2 rgb(55, 65, 69);
+@define-color bg3 rgb(65, 75, 80);
+@define-color bg4 rgb(73, 81, 86);
+@define-color bg5 rgb(79, 91, 88);
+@define-color bg_red rgb(169, 75, 75);
+@define-color bg_yellow rgb(219, 188, 127);
+@define-color bg_green rgb(60, 72, 65);
+@define-color bg_blue rgb(59, 72, 85);
+@define-color bg_purple rgb(75, 63, 72);
+@define-color bg_visual rgb(76, 55, 67);
+@define-color fg rgb(211, 198, 170);
+@define-color red rgb(230, 126, 128);
+@define-color yellow rgb(219, 188, 127);
+@define-color green rgb(167, 192, 128);
+@define-color blue rgb(127, 187, 187);
+@define-color purple rgb(214, 153, 182);
+@define-color aqua rgb(131, 192, 146);
+@define-color orange rgb(230, 152, 117);
+@define-color grey0 rgb(122, 132, 120);
+@define-color grey1 rgb(133, 146, 137);
+@define-color grey2 rgb(157, 169, 160);
+@define-color statusline1 rgb(167, 192, 128);
+@define-color statusline2 rgb(211, 198, 170);
+@define-color statusline3 rgb(230, 126, 128);
+
 * {
-    /* `otf-font-awesome` is required to be installed for icons */
-    font-family: Hack Nerd Font Mono, FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 13px;
+  border: none;
+  border-radius: 0px;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: bold;
+  font-family: "Hacker Nerd Font Mono";
+  letter-spacing: 0;
+  min-height: 0;
 }
 
 window#waybar {
-    background-color: rgba(43, 48, 59, 0.1);
-    border-bottom: 3px solid rgba(100, 114, 125, 0.5);
-    color: #ffffff;
-    transition-property: background-color;
-    transition-duration: .5s;
-}
-
-window#waybar.hidden {
-    opacity: 0.2;
-}
-
-/*
-window#waybar.empty {
-    background-color: transparent;
-}
-window#waybar.solo {
-    background-color: #FFFFFF;
-}
-*/
-
-window#waybar.termite {
-    background-color: #3F3F3F;
-}
-
-window#waybar.chromium {
-    background-color: #000000;
-    border: none;
-}
-
-button {
-    /* Use box-shadow instead of border so the text isn't offset */
-    box-shadow: inset 0 -3px transparent;
-    /* Avoid rounded borders under each button name */
-    border: none;
-    border-radius: 0;
-}
-
-/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
-button:hover {
-    background: inherit;
-    box-shadow: inset 0 -3px #ffffff;
-}
-
-/* you can set a style on hover for any module like this */
-#pulseaudio:hover {
-    background-color: #a37800;
+  background: @bg0;
 }
 
 #workspaces button {
-    padding: 0 5px;
-    background-color: transparent;
-    color: #ffffff;
+  padding: 0px 5px;
 }
 
+/* Reset GTKs defaults */
+#workspaces button,
 #workspaces button:hover {
-    background: rgba(0, 0, 0, 0.2);
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-shadow: none;
+  transition: none;
 }
 
-#workspaces button.focused {
-    background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
+#workspaces button {
+  color: @fg;
+}
+
+#workspaces button.active {
+  background-color: @yellow;
+  color: @bg0;
 }
 
 #workspaces button.urgent {
-    background-color: #eb4d4b;
+  background-color: @red;
 }
 
-#mode {
-    background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
-}
-
-#clock,
-#battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#network,
-#pulseaudio,
-#wireplumber,
-#custom-media,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#power-profiles-daemon,
-#mpd {
-    padding: 0 10px;
-    color: #ffffff;
-}
-
-#window,
-#workspaces {
-    margin: 0 4px;
-}
-
-/* If workspaces is the leftmost module, omit left margin */
-.modules-left > widget:first-child > #workspaces {
-    margin-left: 0;
-}
-
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right > widget:last-child > #workspaces {
-    margin-right: 0;
-}
-
-#clock {
-    background-color: #64727D;
-}
-
-#battery {
-    background-color: #ffffff;
-    color: #000000;
-}
-
-#battery.charging, #battery.plugged {
-    color: #ffffff;
-    background-color: #26A65B;
-}
-
-@keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: #000000;
-    }
-}
-
-/* Using steps() instead of linear as a timing function to limit cpu usage */
-#battery.critical:not(.charging) {
-    background-color: #f53c3c;
-    color: #ffffff;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: steps(12);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-#power-profiles-daemon {
-    padding-right: 15px;
-}
-
-#power-profiles-daemon.performance {
-    background-color: #f53c3c;
-    color: #ffffff;
-}
-
-#power-profiles-daemon.balanced {
-    background-color: #2980b9;
-    color: #ffffff;
-}
-
-#power-profiles-daemon.power-saver {
-    background-color: #2ecc71;
-    color: #000000;
-}
-
-label:focus {
-    background-color: #000000;
+.modules-right label {
+  color: @fg;
+  padding: 0px 5px;
 }
 
 #cpu {
-    background-color: #2ecc71;
-    color: #000000;
+  border-left: 3px @blue solid;
+
+}
+
+#cpu:hover {
+  background-color: @blue;
+  color: @bg0;
 }
 
 #memory {
-    background-color: #9b59b6;
+  border-left: 3px @green solid;
+
 }
 
-#disk {
-    background-color: #964B00;
-}
-
-#backlight {
-    background-color: #90b1b1;
-}
-
-#network {
-    background-color: #2980b9;
-}
-
-#network.disconnected {
-    background-color: #f53c3c;
-}
-
-#pulseaudio {
-    background-color: #f1c40f;
-    color: #000000;
-}
-
-#pulseaudio.muted {
-    background-color: #90b1b1;
-    color: #2a5c45;
-}
-
-#wireplumber {
-    background-color: #fff0f5;
-    color: #000000;
-}
-
-#wireplumber.muted {
-    background-color: #f53c3c;
-}
-
-#custom-media {
-    background-color: #66cc99;
-    color: #2a5c45;
-    min-width: 100px;
-}
-
-#custom-media.custom-spotify {
-    background-color: #66cc99;
-}
-
-#custom-media.custom-vlc {
-    background-color: #ffa000;
+#memory:hover {
+  background-color: @green;
+  color: @bg0
 }
 
 #temperature {
-    background-color: #f0932b;
+  border-left: 3px @orange solid;
+
 }
 
-#temperature.critical {
-    background-color: #eb4d4b;
+#temperature:hover {
+  background-color: @orange;
+  color: @bg0;
 }
 
 #tray {
-    background-color: #2980b9;
+  border-left: 2px @grey0 solid;
+  padding: 0px 5px;
 }
 
-#tray > .passive {
-    -gtk-icon-effect: dim;
+#clock {
+  border-left: 2px @purple solid;
+  padding: 0px 5px 0px 10px;
 }
 
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-    background-color: #eb4d4b;
+#clock:hover {
+  background-color: @statusline2;
+  color: @bg0;
 }
 
-#idle_inhibitor {
-    background-color: #2d3436;
-}
-
-#idle_inhibitor.activated {
-    background-color: #ecf0f1;
-    color: #2d3436;
-}
-
-#mpd {
-    background-color: #66cc99;
-    color: #2a5c45;
-}
-
-#mpd.disconnected {
-    background-color: #f53c3c;
-}
-
-#mpd.stopped {
-    background-color: #90b1b1;
-}
-
-#mpd.paused {
-    background-color: #51a37a;
-}
-
-#language {
-    background: #00b093;
-    color: #740864;
-    padding: 0 5px;
-    margin: 0 5px;
-    min-width: 16px;
-}
-
-#keyboard-state {
-    background: #97e1ad;
-    color: #000000;
-    padding: 0 0px;
-    margin: 0 5px;
-    min-width: 16px;
-}
-
-#keyboard-state > label {
-    padding: 0 5px;
-}
-
-#keyboard-state > label.locked {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad.empty {
-	background-color: transparent;
-}
-
-#privacy {
-    padding: 0;
-}
-
-#privacy-item {
-    padding: 0 5px;
-    color: white;
-}
-
-#privacy-item.screenshare {
-    background-color: #cf5700;
-}
-
-#privacy-item.audio-in {
-    background-color: #1ca000;
-}
-
-#privacy-item.audio-out {
-    background-color: #0069d4;
-}
