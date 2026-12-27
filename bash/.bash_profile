@@ -25,6 +25,10 @@ PATH="$HOME/.local/bin:$PATH"
 
 export COLORTERM='truecolor'
 
+# Dark theme
+export GTK_THEME=Adwaita:dark
+export QT_STYLE_OVERRIDE=Adwaita-Dark
+
 export SHELL='bash'
 export PS1='[\u@\h \W]\$ '
 export EDITOR='nvim'
